@@ -1,0 +1,5 @@
+# Самостоятельный проект (свой репозиторий RENT_platform_admin и свой lockfile).
+allowBuilds:
+  esbuild: true
+  sharp: false
+  unrs-resolver: false
