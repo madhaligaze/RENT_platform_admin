@@ -91,8 +91,10 @@ function FieldEditor({ f, onChange, onRemove, onMove }: { f: SpecField; onChange
 function TypeCard({ t, open, onToggle, onMove }: { t: TypeRow | null; open: boolean; onToggle: () => void; onMove?: (d: -1 | 1) => void }) {
   const [name, setName] = useState<I18nText>(t?.name ?? blank());
   const [plural, setPlural] = useState<I18nText>(t?.plural ?? blank());
-  const [color, setColor] = useState(t?.color ?? "#3355ff");
-  const [ink, setInk] = useState(t?.ink ?? "#ffffff");
+  // Цвет категории на сайте больше не используется (CLAUDE.md: категорию называет слово); старое значение
+  // просто сохраняется как было, чтобы не менять API.
+  const color = t?.color ?? "#141413";
+  const ink = t?.ink ?? "#ffffff";
   const [cover, setCover] = useState<MediaView | null>(t?.cover ?? null);
   const [fields, setFields] = useState<SpecField[]>(t?.specTemplate ?? []);
   const { run, pending } = useAction();
@@ -127,9 +129,6 @@ function TypeCard({ t, open, onToggle, onMove }: { t: TypeRow | null; open: bool
   return (
     <div className="overflow-hidden border border-ink/8 bg-white/70">
       <div className="flex items-center gap-3 p-4">
-        <span className="grid size-11 shrink-0 place-items-center font-mono text-xs" style={{ background: color, color: ink }}>
-          {(plural.ru || "Нов").slice(0, 2)}
-        </span>
         <button type="button" onClick={onToggle} className="min-w-0 flex-1 text-left">
           <span className="block truncate text-lg">{t ? t.plural.ru : "Новый тип"}</span>
           {t && <span className="block text-sm text-ink-3">{t.count} объектов, {t.specTemplate.length} характеристик</span>}
@@ -154,28 +153,7 @@ function TypeCard({ t, open, onToggle, onMove }: { t: TypeRow | null; open: bool
             <I18nField label="Название (ед. число)" required value={name} onChange={setName} placeholder="Офис" />
             <I18nField label="Заголовок раздела (мн. число)" required value={plural} onChange={setPlural} placeholder="Офисы" />
           </div>
-          <div className="grid gap-5 sm:grid-cols-[1fr_1fr_1.2fr]">
-            <Field label="Цвет категории" hint="Плашки, метки на карте, глава на главной">
-              <div className="flex gap-2">
-                <input type="color" value={color} onChange={(e) => setColor(e.target.value)} className="h-11 w-14 cursor-pointer border border-ink/12 bg-white p-1" />
-                <Input value={color} onChange={(e) => setColor(e.target.value)} className="font-mono" />
-              </div>
-            </Field>
-            <Field label="Цвет текста на нём">
-              <div className="grid grid-cols-2 gap-2">
-                {["#ffffff", "#141414"].map((c) => (
-                  <button
-                    key={c}
-                    type="button"
-                    onClick={() => setInk(c)}
-                    className={cn("h-11 border text-sm", ink === c ? "border-ink ring-2 ring-ink/20" : "border-ink/12")}
-                    style={{ background: color, color: c }}
-                  >
-                    Аа
-                  </button>
-                ))}
-              </div>
-            </Field>
+          <div className="max-w-md">
             <SingleImage label="Обложка главы на главной" value={cover} onChange={setCover} aspect="aspect-[16/10]" />
           </div>
 

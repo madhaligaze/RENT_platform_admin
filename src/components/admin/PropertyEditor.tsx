@@ -341,7 +341,7 @@ export function PropertyEditor({ property, photos, plans, amenityIds, types, dis
           <I18nField label="Адрес" value={s.address} onChange={(v) => set("address", v)} placeholder="пр. Аль-Фараби, 17" />
           <div>
             <p className="mb-1.5 text-sm font-medium text-ink-2">Точка на карте</p>
-            <MapPicker lat={s.lat ?? null} lng={s.lng ?? null} color={type?.color ?? "#141413"} onChange={(lat, lng) => setS((p) => (setDirty(true), { ...p, lat, lng }))} />
+            <MapPicker lat={s.lat ?? null} lng={s.lng ?? null} color="#141413" onChange={(lat, lng) => setS((p) => (setDirty(true), { ...p, lat, lng }))} />
             <div className="mt-3 grid grid-cols-2 gap-3">
               <Field label="Широта">
                 <NumberInput key={`lat-${s.lat}`} value={s.lat ?? null} onChange={(v) => set("lat", v)} />
