@@ -85,7 +85,7 @@ export function PropertyEditor({ property, photos, plans, amenityIds, types, dis
   }, [s.price, s.priceMode, s.area]);
 
   const save = async () => {
-    const r = await run(() => saveProperty(s), isNew ? "Объект создан — теперь добавьте фото" : "Сохранено");
+    const r = await run(() => saveProperty(s), isNew ? "Объект создан - теперь добавьте фото" : "Сохранено");
     if (r.ok && r.data) {
       setDirty(false);
       if (isNew) router.replace(`/objects/${r.data.id}#photos`);
@@ -118,10 +118,10 @@ export function PropertyEditor({ property, photos, plans, amenityIds, types, dis
     <div className="max-w-4xl pb-24">
       <PageHeader
         title={isNew ? "Новый объект" : `${property.code}`}
-        description={isNew ? "Заполните основное и сохраните — после этого можно загрузить фото." : s.title.ru}
+        description={isNew ? "Заполните основное и сохраните - после этого можно загрузить фото." : s.title.ru}
         actions={
           property && (
-            <a href={`${siteUrl}/ru/objects/${property.slug}`} target="_blank" className="inline-flex h-11 items-center gap-2 rounded-full border border-ink/20 px-5 text-[0.92rem]">
+            <a href={`${siteUrl}/ru/objects/${property.slug}`} target="_blank" className="inline-flex h-11 items-center gap-2 border border-ink/20 px-5 text-[0.92rem]">
               На сайте <ExternalLink className="size-4" />
             </a>
           )
@@ -153,16 +153,15 @@ export function PropertyEditor({ property, photos, plans, amenityIds, types, dis
                   type="button"
                   onClick={() => set("status", k)}
                   className={cn(
-                    "flex h-11 items-center justify-center gap-2 rounded-xl border text-sm transition-colors",
-                    s.status === k ? "border-ink bg-ink text-white" : "border-ink/12 bg-white hover:border-ink/40",
+                    "flex h-11 items-center justify-center gap-2 border text-sm transition-colors",
+                    s.status === k ? "border-ink font-semibold text-ink bg-white" : "border-ink/12 bg-white text-ink-2 hover:border-ink/40",
                   )}
                 >
-                  <span className={cn("size-2 rounded-full", statusMeta[k].dot)} />
                   {statusMeta[k].label}
                 </button>
               ))}
             </div>
-            <p className="mt-1.5 text-xs text-ink-3">«Скрыто» — объект не показывается на сайте, но остаётся в админке.</p>
+            <p className="mt-1.5 text-xs text-ink-3">«Скрыто» - объект не показывается на сайте, но остаётся в админке.</p>
           </div>
           <Toggle checked={s.featured ?? false} onChange={(v) => set("featured", v)} label="Избранный объект" hint="Показывается в ленте на главной странице" />
         </Section>
@@ -170,7 +169,7 @@ export function PropertyEditor({ property, photos, plans, amenityIds, types, dis
         <Section title="Название и описание" description="Русский обязателен. Пустые KZ/EN на сайте заменяются русским текстом.">
           <I18nField label="Название" required value={s.title} onChange={(v) => set("title", v)} placeholder="Офис 182 м² с видом на горы" />
           <I18nField label="Короткое описание" hint="Одна-две фразы для карточки в каталоге" value={s.summary} onChange={(v) => set("summary", v)} multiline rows={2} />
-          <I18nField label="Подробное описание" hint="Пустая строка — новый абзац" value={s.description} onChange={(v) => set("description", v)} multiline rows={7} />
+          <I18nField label="Подробное описание" hint="Пустая строка - новый абзац" value={s.description} onChange={(v) => set("description", v)} multiline rows={7} />
         </Section>
 
         <Section title="Площадь и цена">
@@ -205,7 +204,7 @@ export function PropertyEditor({ property, photos, plans, amenityIds, types, dis
                   key={k}
                   type="button"
                   onClick={() => set("priceMode", k)}
-                  className={cn("h-11 rounded-xl border text-sm", s.priceMode === k ? "border-ink bg-ink text-white" : "border-ink/12 bg-white")}
+                  className={cn("h-11 border text-sm", s.priceMode === k ? "border-ink font-semibold text-ink bg-white" : "border-ink/12 bg-white text-ink-2")}
                 >
                   {label}
                 </button>
@@ -240,7 +239,7 @@ export function PropertyEditor({ property, photos, plans, amenityIds, types, dis
                   return (
                     <Field key={f.key} label={label}>
                       <Select value={typeof v === "string" ? v : ""} onChange={(e) => setSpec(f.key, e.target.value || null)}>
-                        <option value="">— не указано —</option>
+                        <option value="">- не указано -</option>
                         {f.options?.map((o) => (
                           <option key={o.value} value={o.value}>
                             {o.label.ru}
@@ -268,7 +267,7 @@ export function PropertyEditor({ property, photos, plans, amenityIds, types, dis
             <p className="mb-3 text-xs text-ink-3">Любой параметр только для этого объекта: «Вход с торца», «Своя подстанция» и т. п.</p>
             <div className="space-y-4">
               {extra.map((row, i) => (
-                <div key={i} className="grid gap-3 rounded-xl border border-ink/8 p-3 sm:grid-cols-[1fr_1fr_auto] sm:items-start">
+                <div key={i} className="grid gap-3 border border-ink/8 p-3 sm:grid-cols-[1fr_1fr_auto] sm:items-start">
                   <I18nField
                     label="Параметр"
                     value={row.label}
@@ -300,7 +299,7 @@ export function PropertyEditor({ property, photos, plans, amenityIds, types, dis
                   key={a.id}
                   type="button"
                   onClick={() => set("amenityIds", on ? s.amenityIds!.filter((x) => x !== a.id) : [...(s.amenityIds ?? []), a.id])}
-                  className={cn("h-10 rounded-full border px-4 text-sm transition-colors", on ? "border-ink bg-ink text-white" : "border-ink/12 bg-white")}
+                  className={cn("h-10 border px-4 text-sm transition-colors", on ? "border-ink font-semibold text-ink bg-white" : "border-ink/12 bg-white text-ink-2")}
                 >
                   {a.name.ru}
                 </button>
@@ -310,11 +309,11 @@ export function PropertyEditor({ property, photos, plans, amenityIds, types, dis
           <p className="text-xs text-ink-3">Список удобств редактируется в разделе «Районы и удобства».</p>
         </Section>
 
-        <Section id="photos" title="Фотографии" description="Первое фото — обложка в каталоге. Порядок меняется перетаскиванием (на телефоне — удерживайте значок ⠿).">
+        <Section id="photos" title="Фотографии" description="Первое фото - обложка в каталоге. Порядок меняется перетаскиванием (на телефоне - удерживайте значок ⠿).">
           {property ? (
             <MediaManager propertyId={property.id} kind="photo" initial={photos} hint="JPG, PNG, WebP, HEIC до 25 МБ. Фото автоматически сжимаются и нарезаются под экраны." />
           ) : (
-            <p className="rounded-xl bg-ink/5 p-4 text-sm text-ink-3">Сохраните объект — после этого здесь появится загрузка фото.</p>
+            <p className="bg-ink/5 p-4 text-sm text-ink-3">Сохраните объект - после этого здесь появится загрузка фото.</p>
           )}
         </Section>
 
@@ -322,7 +321,7 @@ export function PropertyEditor({ property, photos, plans, amenityIds, types, dis
           {property ? (
             <MediaManager propertyId={property.id} kind="plan" initial={plans} />
           ) : (
-            <p className="rounded-xl bg-ink/5 p-4 text-sm text-ink-3">Доступно после сохранения.</p>
+            <p className="bg-ink/5 p-4 text-sm text-ink-3">Доступно после сохранения.</p>
           )}
         </Section>
 
@@ -330,7 +329,7 @@ export function PropertyEditor({ property, photos, plans, amenityIds, types, dis
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Район">
               <Select value={s.districtId ?? ""} onChange={(e) => set("districtId", e.target.value ? Number(e.target.value) : null)}>
-                <option value="">— не указан —</option>
+                <option value="">- не указан -</option>
                 {districts.map((d) => (
                   <option key={d.id} value={d.id}>
                     {d.name.ru}
@@ -365,8 +364,8 @@ export function PropertyEditor({ property, photos, plans, amenityIds, types, dis
           </div>
         </Section>
 
-        <Section title="Поисковики (SEO)" description="Необязательно. Если пусто — используются название и короткое описание.">
-          <Field label="Адрес страницы" hint="Латиница и дефисы. Пусто — сформируется из названия.">
+        <Section title="Поисковики (SEO)" description="Необязательно. Если пусто - используются название и короткое описание.">
+          <Field label="Адрес страницы" hint="Латиница и дефисы. Пусто - сформируется из названия.">
             <Input value={s.slug ?? ""} onChange={(e) => set("slug", e.target.value)} placeholder="ofis-182-m2-al-farabi" />
           </Field>
           <I18nField label="Заголовок для поисковиков" value={s.seoTitle ?? blank} onChange={(v) => set("seoTitle", v)} />
@@ -384,7 +383,7 @@ export function PropertyEditor({ property, photos, plans, amenityIds, types, dis
 
       {/* Панель сохранения */}
       <div className="fixed inset-x-0 bottom-[calc(64px+env(safe-area-inset-bottom))] z-30 px-4 lg:bottom-6 lg:left-[248px] lg:px-10">
-        <div className="mx-auto flex max-w-4xl items-center justify-between gap-3 rounded-full border border-ink/10 bg-white/95 py-2 pl-5 pr-2 shadow-[0_12px_40px_-16px_rgba(0,0,0,.35)] backdrop-blur lg:mx-0">
+        <div className="mx-auto flex max-w-4xl items-center justify-between gap-3 border border-ink/10 bg-white/95 py-2 pl-5 pr-2 shadow-[0_12px_40px_-16px_rgba(0,0,0,.35)] backdrop-blur lg:mx-0">
           <span className="truncate text-sm text-ink-3">{dirty ? "Есть несохранённые изменения" : isNew ? "Новый объект" : "Все изменения сохранены"}</span>
           <Button onClick={save} loading={pending} disabled={!dirty && !isNew}>
             {isNew ? "Создать" : "Сохранить"}

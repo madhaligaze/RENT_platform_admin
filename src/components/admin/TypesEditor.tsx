@@ -23,7 +23,7 @@ const kinds: { value: SpecField["kind"]; label: string }[] = [
 
 function FieldEditor({ f, onChange, onRemove, onMove }: { f: SpecField; onChange: (f: SpecField) => void; onRemove: () => void; onMove: (d: -1 | 1) => void }) {
   return (
-    <div className="space-y-4 rounded-xl border border-ink/10 bg-white p-4">
+    <div className="space-y-4 border border-ink/10 bg-white p-4">
       <div className="grid gap-4 sm:grid-cols-[1fr_180px]">
         <I18nField label="Название поля" required value={f.label} onChange={(label) => onChange({ ...f, label, key: f.key || slugify(label.en || label.ru).replace(/-/g, "_") })} />
         <Field label="Тип значения">
@@ -50,7 +50,7 @@ function FieldEditor({ f, onChange, onRemove, onMove }: { f: SpecField; onChange
         </div>
       </div>
       {f.kind === "select" && (
-        <div className="space-y-3 rounded-xl bg-ink/4 p-3">
+        <div className="space-y-3 bg-ink/4 p-3">
           <p className="text-sm font-medium text-ink-2">Варианты</p>
           {(f.options ?? []).map((o, i) => (
             <div key={i} className="grid gap-2 sm:grid-cols-[1fr_auto] sm:items-end">
@@ -125,9 +125,9 @@ function TypeCard({ t, open, onToggle, onMove }: { t: TypeRow | null; open: bool
   };
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-ink/8 bg-white/70">
+    <div className="overflow-hidden border border-ink/8 bg-white/70">
       <div className="flex items-center gap-3 p-4">
-        <span className="grid size-11 shrink-0 place-items-center rounded-full font-mono text-xs" style={{ background: color, color: ink }}>
+        <span className="grid size-11 shrink-0 place-items-center font-mono text-xs" style={{ background: color, color: ink }}>
           {(plural.ru || "Нов").slice(0, 2)}
         </span>
         <button type="button" onClick={onToggle} className="min-w-0 flex-1 text-left">
@@ -157,7 +157,7 @@ function TypeCard({ t, open, onToggle, onMove }: { t: TypeRow | null; open: bool
           <div className="grid gap-5 sm:grid-cols-[1fr_1fr_1.2fr]">
             <Field label="Цвет категории" hint="Плашки, метки на карте, глава на главной">
               <div className="flex gap-2">
-                <input type="color" value={color} onChange={(e) => setColor(e.target.value)} className="h-11 w-14 cursor-pointer rounded-xl border border-ink/12 bg-white p-1" />
+                <input type="color" value={color} onChange={(e) => setColor(e.target.value)} className="h-11 w-14 cursor-pointer border border-ink/12 bg-white p-1" />
                 <Input value={color} onChange={(e) => setColor(e.target.value)} className="font-mono" />
               </div>
             </Field>
@@ -168,7 +168,7 @@ function TypeCard({ t, open, onToggle, onMove }: { t: TypeRow | null; open: bool
                     key={c}
                     type="button"
                     onClick={() => setInk(c)}
-                    className={cn("h-11 rounded-xl border text-sm", ink === c ? "border-ink ring-2 ring-ink/20" : "border-ink/12")}
+                    className={cn("h-11 border text-sm", ink === c ? "border-ink ring-2 ring-ink/20" : "border-ink/12")}
                     style={{ background: color, color: c }}
                   >
                     Аа

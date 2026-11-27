@@ -1,4 +1,4 @@
-# Админка ORYN (репозиторий RENT_platform_admin). Данные — через API бэкенда (BACKEND_URL).
+# Админка ORYN (репозиторий RENT_platform_admin). Данные - через API бэкенда (BACKEND_URL).
 FROM node:22-slim AS base
 RUN corepack enable && corepack prepare pnpm@12.3.4 --activate
 WORKDIR /app

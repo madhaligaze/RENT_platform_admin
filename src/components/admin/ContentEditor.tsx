@@ -69,7 +69,7 @@ export function ContentEditor({
     <div className="pb-24 lg:grid lg:grid-cols-[180px_1fr] lg:gap-8">
       <nav className="sticky top-6 hidden h-fit space-y-1 text-sm lg:block">
         {toc.map(([id, label]) => (
-          <a key={id} href={`#${id}`} className="block rounded-lg px-3 py-2 text-ink-3 hover:bg-ink/5 hover:text-ink">
+          <a key={id} href={`#${id}`} className="block px-3 py-2 text-ink-3 hover:bg-ink/5 hover:text-ink">
             {label}
           </a>
         ))}
@@ -82,7 +82,7 @@ export function ContentEditor({
           <I18nField label="Подзаголовок бренда" value={s.brand.tagline} onChange={(tagline) => patch("brand", { tagline })} />
         </Section>
 
-        <Section id="hero" title="Главный экран" description="Первое, что видит посетитель. Перенос строки в заголовке — новая строка на сайте.">
+        <Section id="hero" title="Главный экран" description="Первое, что видит посетитель. Перенос строки в заголовке - новая строка на сайте.">
           <I18nField label="Надпись над заголовком" value={s.hero.kicker} onChange={(kicker) => patch("hero", { kicker })} />
           <I18nField label="Заголовок" multiline rows={3} value={s.hero.title} onChange={(title) => patch("hero", { title })} />
           <I18nField label="Подзаголовок" multiline rows={3} value={s.hero.subtitle} onChange={(subtitle) => patch("hero", { subtitle })} />
@@ -109,13 +109,13 @@ export function ContentEditor({
         </Section>
 
         <Section id="home" title="Тексты главной">
-          <I18nField label="Манифест — крупная фраза" multiline rows={2} value={s.home.manifestoTitle} onChange={(manifestoTitle) => patch("home", { manifestoTitle })} />
-          <I18nField label="Манифест — пояснение" multiline rows={3} value={s.home.manifestoText} onChange={(manifestoText) => patch("home", { manifestoText })} />
+          <I18nField label="Манифест - крупная фраза" multiline rows={2} value={s.home.manifestoTitle} onChange={(manifestoTitle) => patch("home", { manifestoTitle })} />
+          <I18nField label="Манифест - пояснение" multiline rows={3} value={s.home.manifestoText} onChange={(manifestoText) => patch("home", { manifestoText })} />
           <div>
             <p className="mb-2 text-sm font-medium text-ink-2">Шаги «Как арендовать»</p>
             <div className="space-y-3">
               {s.home.steps.map((st, i) => (
-                <div key={i} className="space-y-3 rounded-xl border border-ink/8 bg-white p-3">
+                <div key={i} className="space-y-3 border border-ink/8 bg-white p-3">
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-xs text-ink-3">ШАГ {String(i + 1).padStart(2, "0")}</span>
                     <Button variant="danger" size="sm" onClick={() => patch("home", { steps: s.home.steps.filter((_, k) => k !== i) })} aria-label="Удалить шаг">
@@ -131,8 +131,8 @@ export function ContentEditor({
               <Plus className="size-4" /> Добавить шаг
             </Button>
           </div>
-          <I18nField label="Блок заявки — заголовок" value={s.home.ctaTitle} onChange={(ctaTitle) => patch("home", { ctaTitle })} />
-          <I18nField label="Блок заявки — текст" multiline rows={2} value={s.home.ctaText} onChange={(ctaText) => patch("home", { ctaText })} />
+          <I18nField label="Блок заявки - заголовок" value={s.home.ctaTitle} onChange={(ctaTitle) => patch("home", { ctaTitle })} />
+          <I18nField label="Блок заявки - текст" multiline rows={2} value={s.home.ctaText} onChange={(ctaText) => patch("home", { ctaText })} />
         </Section>
 
         <Section id="contacts" title="Контакты" description="Телефон и WhatsApp используются в кнопках связи по всему сайту.">
@@ -179,12 +179,12 @@ export function ContentEditor({
               <Send className="size-4" /> Отправить тест
             </Button>
           </div>
-          <Field label="Email для заявок" hint={smtpConfigured ? "Несколько адресов — через запятую" : "Почта не подключена: нужны настройки SMTP на сервере."}>
+          <Field label="Email для заявок" hint={smtpConfigured ? "Несколько адресов - через запятую" : "Почта не подключена: нужны настройки SMTP на сервере."}>
             <Input value={s.notify.emails} onChange={(e) => patch("notify", { emails: e.target.value })} placeholder="owner@example.kz, manager@example.kz" />
           </Field>
           <I18nField
             label="Текст сообщения в WhatsApp"
-            hint="{code} — код объекта, {title} — название, {url} — ссылка"
+            hint="{code} - код объекта, {title} - название, {url} - ссылка"
             multiline
             rows={2}
             value={s.notify.whatsappTemplate}
@@ -199,7 +199,7 @@ export function ContentEditor({
       </div>
 
       <div className="fixed inset-x-0 bottom-[calc(64px+env(safe-area-inset-bottom))] z-30 px-4 lg:bottom-6 lg:left-[248px] lg:px-10">
-        <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 rounded-full border border-ink/10 bg-white/95 py-2 pl-5 pr-2 shadow-[0_12px_40px_-16px_rgba(0,0,0,.35)] backdrop-blur lg:ml-[212px]">
+        <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 border border-ink/10 bg-white/95 py-2 pl-5 pr-2 shadow-[0_12px_40px_-16px_rgba(0,0,0,.35)] backdrop-blur lg:ml-[212px]">
           <span className="truncate text-sm text-ink-3">{dirty ? "Есть несохранённые изменения" : "Все изменения сохранены"}</span>
           <Button onClick={save} loading={pending} disabled={!dirty}>
             Опубликовать

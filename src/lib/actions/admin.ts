@@ -5,7 +5,7 @@ import type { DictRowInput, PropertyInput, SiteSettings, TypeInput } from "@/sha
 import { adminApi, ApiError, clearToken, publicAdminApi, setToken } from "../api";
 
 /**
- * Действия админки. Каждое — вызов API бэкенда с токеном пользователя.
+ * Действия админки. Каждое - вызов API бэкенда с токеном пользователя.
  * Бэкенд сам проверяет права, валидирует данные и сбрасывает кэш витрины.
  */
 
@@ -20,7 +20,7 @@ async function call<T>(fn: () => Promise<T>): Promise<ActionResult<T>> {
     unstable_rethrow(e); // redirect() на вход при истёкшей сессии
     if (e instanceof ApiError) return { ok: false, error: e.message };
     console.error("[admin]", e);
-    return { ok: false, error: "Нет связи с сервером — попробуйте ещё раз" };
+    return { ok: false, error: "Нет связи с сервером - попробуйте ещё раз" };
   }
 }
 
@@ -36,7 +36,7 @@ export async function login(_prev: { error?: string; email?: string } | undefine
     const r = await publicAdminApi<{ token: string; maxAge: number }>("/auth/login", { email, password });
     await setToken(r.token, r.maxAge);
   } catch (e) {
-    return { error: e instanceof ApiError ? e.message : "Сервер недоступен — попробуйте позже", email };
+    return { error: e instanceof ApiError ? e.message : "Сервер недоступен - попробуйте позже", email };
   }
   redirect(next.startsWith("/") && !next.startsWith("//") ? next : "/");
 }
@@ -135,7 +135,7 @@ export async function deleteUser(id: string): Promise<ActionResult> {
 export async function changePassword(input: { current: string; next: string }): Promise<ActionResult> {
   return call(async () => {
     const r = await adminApi<{ token: string; maxAge: number }>("/auth/password", json("POST", input));
-    await setToken(r.token, r.maxAge); // остальные устройства разлогинятся, это — нет
+    await setToken(r.token, r.maxAge); // остальные устройства разлогинятся, это - нет
     return undefined;
   });
 }

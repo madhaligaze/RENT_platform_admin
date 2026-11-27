@@ -57,20 +57,20 @@ export function AdminShell({ children, user, newLeads, siteUrl }: Props) {
                 key={n.href}
                 href={n.href}
                 className={cn(
-                  "flex items-center gap-3 rounded-xl px-3 py-2.5 text-[0.93rem] transition-colors",
-                  isActive(n.href, n.exact) ? "bg-ink text-white" : "hover:bg-ink/5",
+                  "flex items-center gap-3 px-3 py-2.5 text-[0.93rem] transition-colors",
+                  // выбранный раздел - чертой слева и весом, без залитой плашки
+                  isActive(n.href, n.exact) ? "border-l-2 border-ink font-semibold" : "border-l-2 border-transparent text-ink-2 hover:bg-ink/5",
                 )}
               >
                 <n.icon className="size-[18px]" strokeWidth={1.6} />
-                <span className="flex-1">{n.label}</span>
-                {n.badge && newLeads > 0 && (
-                  <span className="rounded-full bg-[#3355ff] px-2 py-0.5 font-mono text-[11px] text-white">{newLeads}</span>
-                )}
+                {/* новые заявки - жирной подписью и числом, без цветной плашки */}
+                <span className={cn("flex-1", n.badge && newLeads > 0 && "font-semibold")}>{n.label}</span>
+                {n.badge && newLeads > 0 && <span className="t-num font-mono text-sm font-semibold">{newLeads}</span>}
               </Link>
             ))}
           </nav>
           <div className="mt-auto space-y-1 border-t border-ink/8 pt-4">
-            <a href={`${siteUrl}/ru`} target="_blank" className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[0.93rem] hover:bg-ink/5">
+            <a href={`${siteUrl}/ru`} target="_blank" className="flex items-center gap-3 px-3 py-2.5 text-[0.93rem] hover:bg-ink/5">
               <ExternalLink className="size-[18px]" strokeWidth={1.6} /> Открыть сайт
             </a>
             <div className="px-3 py-2">
@@ -78,7 +78,7 @@ export function AdminShell({ children, user, newLeads, siteUrl }: Props) {
               <p className="truncate text-xs text-ink-3">{user.email}</p>
             </div>
             <form action={logout}>
-              <button className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-[0.93rem] text-ink-3 hover:bg-ink/5">
+              <button className="flex w-full items-center gap-3 px-3 py-2.5 text-[0.93rem] text-ink-3 hover:bg-ink/5">
                 <LogOut className="size-[18px]" strokeWidth={1.6} /> Выйти
               </button>
             </form>
@@ -108,12 +108,10 @@ export function AdminShell({ children, user, newLeads, siteUrl }: Props) {
                 className={cn("relative flex flex-col items-center gap-1 py-2.5 text-[10px]", isActive(n.href, n.exact) ? "text-ink" : "text-ink-3")}
               >
                 <n.icon className="size-5" strokeWidth={isActive(n.href, n.exact) ? 2 : 1.6} />
-                {n.label.split(" ")[0]}
-                {n.badge && newLeads > 0 && (
-                  <span className="absolute right-[22%] top-1.5 grid min-w-4 place-items-center rounded-full bg-[#3355ff] px-1 font-mono text-[9px] text-white">
-                    {newLeads}
-                  </span>
-                )}
+                <span className={cn(n.badge && newLeads > 0 && "font-semibold text-ink")}>
+                  {n.label.split(" ")[0]}
+                  {n.badge && newLeads > 0 && <span className="t-num font-mono"> {newLeads}</span>}
+                </span>
               </Link>
             ))}
           <button type="button" onClick={() => setMore(true)} className="flex flex-col items-center gap-1 py-2.5 text-[10px] text-ink-3">
@@ -128,19 +126,19 @@ export function AdminShell({ children, user, newLeads, siteUrl }: Props) {
             <div className="absolute inset-x-0 bottom-0 rounded-t-3xl bg-paper p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
               <div className="mb-3 flex items-center justify-between px-2">
                 <p className="text-sm text-ink-3">{user.email}</p>
-                <button type="button" onClick={() => setMore(false)} aria-label="Закрыть" className="grid size-10 place-items-center rounded-full hover:bg-ink/5">
+                <button type="button" onClick={() => setMore(false)} aria-label="Закрыть" className="grid size-10 place-items-center hover:bg-ink/5">
                   <X className="size-5" />
                 </button>
               </div>
               {nav
                 .filter((n) => !n.main)
                 .map((n) => (
-                  <Link key={n.href} href={n.href} onClick={() => setMore(false)} className="flex items-center gap-3 rounded-xl px-3 py-3.5 text-base hover:bg-ink/5">
+                  <Link key={n.href} href={n.href} onClick={() => setMore(false)} className="flex items-center gap-3 px-3 py-3.5 text-base hover:bg-ink/5">
                     <n.icon className="size-5" strokeWidth={1.6} /> {n.label}
                   </Link>
                 ))}
               <form action={logout}>
-                <button className="flex w-full items-center gap-3 rounded-xl px-3 py-3.5 text-base text-ink-3">
+                <button className="flex w-full items-center gap-3 px-3 py-3.5 text-base text-ink-3">
                   <LogOut className="size-5" strokeWidth={1.6} /> Выйти
                 </button>
               </form>

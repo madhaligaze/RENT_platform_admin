@@ -75,18 +75,17 @@ export function ObjectsTable({
               type="button"
               onClick={() => setStatus(s)}
               className={cn(
-                "flex h-11 shrink-0 items-center gap-2 rounded-full border px-4 text-sm",
-                status === s ? "border-ink bg-ink text-white" : "border-ink/12 bg-white",
+                "flex h-11 shrink-0 items-center gap-2 border px-4 text-sm",
+                status === s ? "border-ink font-semibold text-ink" : "border-ink/12 bg-white text-ink-2",
               )}
             >
-              {s && <span className={cn("size-2 rounded-full", statusMeta[s].dot)} />}
               {s ? statusMeta[s].label : "Все"}
             </button>
           ))}
           <select
             value={type}
             onChange={(e) => setType(e.target.value ? Number(e.target.value) : "")}
-            className="h-11 shrink-0 rounded-full border border-ink/12 bg-white px-4 text-sm"
+            className="h-11 shrink-0 border border-ink/12 bg-white px-4 text-sm"
           >
             <option value="">Все типы</option>
             {types.map((t) => (
@@ -99,16 +98,16 @@ export function ObjectsTable({
       </div>
 
       {list.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-ink/15 p-10 text-center text-ink-3">Ничего не найдено</p>
+        <p className="border border-dashed border-ink/15 p-10 text-center text-ink-3">Ничего не найдено</p>
       ) : (
-        <ul className="divide-y divide-ink/8 overflow-hidden rounded-2xl border border-ink/8 bg-white/70">
+        <ul className="divide-y divide-ink/8 overflow-hidden border border-ink/8 bg-white/70">
           {list.map((r) => {
             const st = local[r.id]?.status ?? r.status;
             const featured = local[r.id]?.featured ?? r.featured;
             const t = typeOf(r.typeId);
             return (
               <li key={r.id} className="grid grid-cols-[72px_1fr] gap-x-4 gap-y-3 p-3 sm:grid-cols-[96px_1fr_auto] sm:items-center sm:p-4">
-                <Link href={`/objects/${r.id}`} className="relative row-span-2 aspect-[4/3] overflow-hidden rounded-lg bg-ink/5 sm:row-span-1">
+                <Link href={`/objects/${r.id}`} className="relative row-span-2 aspect-[4/3] overflow-hidden bg-ink/5 sm:row-span-1">
                   {r.cover ? (
                     <Picture media={r.cover} alt="" sizes="96px" className="absolute inset-0" />
                   ) : (
@@ -119,7 +118,7 @@ export function ObjectsTable({
                 </Link>
                 <Link href={`/objects/${r.id}`} className="min-w-0">
                   <span className="flex items-center gap-2 font-mono text-xs text-ink-3">
-                    <span className="size-2 rounded-full" style={{ background: t?.color }} />
+                    <span className="size-2" style={{ background: t?.color }} />
                     {r.code} · {t?.name}
                   </span>
                   <span className="mt-0.5 block truncate text-[1.02rem]">{r.title}</span>
@@ -133,12 +132,11 @@ export function ObjectsTable({
                 </Link>
                 <div className="col-start-2 flex items-center gap-2 sm:col-start-3">
                   <div className="relative">
-                    <span className={cn("pointer-events-none absolute left-3 top-1/2 size-2 -translate-y-1/2 rounded-full", statusMeta[st].dot)} />
                     <select
                       value={st}
                       onChange={(e) => changeStatus(r.id, e.target.value as Status)}
                       aria-label={`Статус ${r.code}`}
-                      className="h-10 rounded-full border border-ink/12 bg-white pl-7 pr-3 text-sm"
+                      className={cn("h-10 border border-ink/12 bg-white px-3 text-sm", statusMeta[st].cls)}
                     >
                       {(Object.keys(statusMeta) as Status[]).map((s) => (
                         <option key={s} value={s}>
@@ -152,11 +150,11 @@ export function ObjectsTable({
                     onClick={() => flipFeatured(r.id, !featured)}
                     aria-pressed={featured}
                     title="Показывать в избранном на главной"
-                    className={cn("grid size-10 place-items-center rounded-full border", featured ? "border-wait bg-wait/15 text-ink" : "border-ink/12 text-ink-3")}
+                    className={cn("grid size-10 place-items-center border", featured ? "border-ink text-ink" : "border-ink/12 text-ink-3")}
                   >
                     <Star className="size-4" fill={featured ? "currentColor" : "none"} />
                   </button>
-                  <a href={`${siteUrl}/ru/objects/${r.slug}`} target="_blank" className="grid size-10 place-items-center rounded-full border border-ink/12 text-ink-3" title="Открыть на сайте">
+                  <a href={`${siteUrl}/ru/objects/${r.slug}`} target="_blank" className="grid size-10 place-items-center border border-ink/12 text-ink-3" title="Открыть на сайте">
                     <ExternalLink className="size-4" />
                   </a>
                 </div>

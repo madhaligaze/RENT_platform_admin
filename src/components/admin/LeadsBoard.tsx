@@ -24,7 +24,9 @@ export function LeadsBoard({ leads, siteUrl }: { leads: AdminLead[]; siteUrl: st
       leads
         .filter((l) => local[l.id] !== null)
         .map((l) => ({ ...l, ...(local[l.id] ?? {}) }) as AdminLead)
-        .filter((l) => !filter || l.status === filter),
+        .filter((l) => !filter || l.status === filter)
+        // новые - наверху: состояние показываем положением, а не цветом
+        .sort((a, b) => Number(b.status === "new") - Number(a.status === "new")),
     [leads, local, filter],
   );
   const counts = useMemo(() => {
@@ -58,7 +60,7 @@ export function LeadsBoard({ leads, siteUrl }: { leads: AdminLead[]; siteUrl: st
             key={s || "all"}
             type="button"
             onClick={() => setFilter(s)}
-            className={cn("flex h-10 shrink-0 items-center gap-2 rounded-full border px-4 text-sm", filter === s ? "border-ink bg-ink text-white" : "border-ink/12 bg-white")}
+            className={cn("flex h-10 shrink-0 items-center gap-2 border px-4 text-sm", filter === s ? "border-ink font-semibold text-ink" : "border-ink/12 bg-white text-ink-2")}
           >
             {s ? leadStatusMeta[s].label : "Все"}
             <span className="font-mono text-xs opacity-60">{s ? (counts[s] ?? 0) : leads.length}</span>
@@ -67,14 +69,17 @@ export function LeadsBoard({ leads, siteUrl }: { leads: AdminLead[]; siteUrl: st
       </div>
 
       {list.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-ink/15 p-10 text-center text-ink-3">Заявок нет</p>
+        <p className="border border-dashed border-ink/15 p-10 text-center text-ink-3">Заявок нет</p>
       ) : (
         <ul className="space-y-3">
           {list.map((l) => (
-            <li key={l.id} className={cn("rounded-2xl border bg-white/70 p-4 sm:p-5", l.status === "new" ? "border-[#3355ff]/40" : "border-ink/8")}>
+            <li
+              key={l.id}
+              className={cn("border border-ink/8 bg-white/70 p-4 sm:p-5", (l.status === "done" || l.status === "spam") && "opacity-60")}
+            >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="text-lg leading-tight">
+                  <p className={cn("text-lg leading-tight", l.status === "new" && "font-semibold")}>
                     {l.name}
                     {l.company && <span className="text-ink-3"> · {l.company}</span>}
                   </p>
@@ -95,7 +100,7 @@ export function LeadsBoard({ leads, siteUrl }: { leads: AdminLead[]; siteUrl: st
                 <select
                   value={l.status}
                   onChange={(e) => patch(l.id, { status: e.target.value as Status })}
-                  className={cn("h-9 rounded-full px-3 text-sm", leadStatusMeta[l.status].cls)}
+                  className={cn("h-9 border border-ink/15 bg-white px-3 text-sm", leadStatusMeta[l.status].cls)}
                   aria-label="Статус заявки"
                 >
                   {(Object.keys(leadStatusMeta) as Status[]).map((s) => (
@@ -106,21 +111,21 @@ export function LeadsBoard({ leads, siteUrl }: { leads: AdminLead[]; siteUrl: st
                 </select>
               </div>
 
-              {l.message && <p className="mt-3 whitespace-pre-line rounded-xl bg-ink/4 p-3 text-[0.95rem]">{l.message}</p>}
+              {l.message && <p className="mt-3 whitespace-pre-line bg-ink/4 p-3 text-[0.95rem]">{l.message}</p>}
 
               <div className="mt-4 flex flex-wrap gap-2">
-                <a href={telHref(l.phone)} className="inline-flex h-10 items-center gap-2 rounded-full bg-ink px-4 text-sm text-white">
+                <a href={telHref(l.phone)} className="inline-flex h-10 items-center gap-2 bg-ink px-4 text-sm text-white">
                   <Phone className="size-4" /> <span className="t-num">{l.phone}</span>
                 </a>
                 <a
                   href={whatsappHref(l.phone, `Здравствуйте, ${l.name}! Это ORYN, вы оставляли заявку${l.property ? ` на ${l.property.code}` : ""}.`)}
                   target="_blank"
-                  className="inline-flex h-10 items-center gap-2 rounded-full border border-ink/15 px-4 text-sm"
+                  className="inline-flex h-10 items-center gap-2 border border-ink/15 px-4 text-sm"
                 >
                   <MessageCircle className="size-4" /> WhatsApp
                 </a>
                 {l.email && (
-                  <a href={`mailto:${l.email}`} className="inline-flex h-10 items-center rounded-full border border-ink/15 px-4 text-sm">
+                  <a href={`mailto:${l.email}`} className="inline-flex h-10 items-center border border-ink/15 px-4 text-sm">
                     {l.email}
                   </a>
                 )}

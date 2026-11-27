@@ -3,7 +3,7 @@ import { getAdminProperty, getAdminTaxonomy } from "@/lib/admin-data";
 import { siteUrl } from "@/lib/api";
 import { PropertyEditor } from "@/components/admin/PropertyEditor";
 
-// Страница за авторизацией, данные всегда свежие — мгновенная навигация не нужна.
+// Страница за авторизацией, данные всегда свежие - мгновенная навигация не нужна.
 export const instant = false;
 
 export async function generateMetadata({ params }: PageProps<"/objects/[id]">) {

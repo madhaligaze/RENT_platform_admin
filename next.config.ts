@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   output: "standalone",
   experimental: {
-    // Сохранение объекта целиком (тексты на трёх языках) — с запасом.
+    // Сохранение объекта целиком (тексты на трёх языках) - с запасом.
     serverActions: { bodySizeLimit: "4mb" },
   },
   turbopack: {

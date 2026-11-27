@@ -6,7 +6,7 @@ import { fontVars } from "./fonts";
 export const instant = false;
 
 export const metadata: Metadata = {
-  title: { default: "Админка", template: "%s — Админка" },
+  title: { default: "Админка", template: "%s - Админка" },
   robots: { index: false, follow: false },
 };
 

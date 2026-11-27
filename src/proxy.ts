@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 const TOKEN_COOKIE = "oryn_admin";
 
 /**
- * Без cookie сессии — сразу на вход. Подпись и срок токена проверяет бэкенд при каждом запросе
+ * Без cookie сессии - сразу на вход. Подпись и срок токена проверяет бэкенд при каждом запросе
  * (просроченная сессия тоже уводит на /login).
  */
 export function proxy(req: NextRequest) {

@@ -2,7 +2,7 @@ import { getSiteForAdmin } from "@/lib/admin-data";
 import { PageHeader } from "@/components/admin/ui";
 import { ContentEditor } from "@/components/admin/ContentEditor";
 
-// Страница за авторизацией, данные всегда свежие — мгновенная навигация не нужна.
+// Страница за авторизацией, данные всегда свежие - мгновенная навигация не нужна.
 export const instant = false;
 
 export const metadata = { title: "Контент сайта" };

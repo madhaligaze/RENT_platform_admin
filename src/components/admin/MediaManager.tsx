@@ -25,7 +25,7 @@ async function shrink(file: File): Promise<Blob> {
     canvas.getContext("2d")!.drawImage(bmp, 0, 0, canvas.width, canvas.height);
     return await new Promise<Blob>((res) => canvas.toBlob((b) => res(b ?? file), "image/jpeg", 0.9));
   } catch {
-    return file; // формат, который браузер не декодирует (например HEIC) — сервер разберётся сам
+    return file; // формат, который браузер не декодирует (например HEIC) - сервер разберётся сам
   }
 }
 
@@ -54,16 +54,16 @@ function Tile({ m, index, onDelete, cover }: { m: MediaView; index: number; onDe
     <div
       ref={setNodeRef}
       style={{ transform: CSS.Transform.toString(transform), transition }}
-      className={cn("group relative aspect-[4/3] overflow-hidden rounded-xl bg-ink/5", isDragging && "z-10 opacity-80 shadow-2xl")}
+      className={cn("group relative aspect-[4/3] overflow-hidden bg-ink/5", isDragging && "z-10 opacity-80 shadow-2xl")}
     >
       <Picture media={m} alt="" sizes="240px" className="absolute inset-0" />
-      {cover && <span className="absolute left-2 top-2 rounded-full bg-ink px-2 py-0.5 font-mono text-[10px] uppercase text-white">Обложка</span>}
-      <span className="absolute bottom-2 left-2 rounded-full bg-white/90 px-2 py-0.5 font-mono text-[10px]">{index + 1}</span>
+      {cover && <span className="absolute left-2 top-2 bg-ink px-2 py-0.5 font-mono text-[10px] uppercase text-white">Обложка</span>}
+      <span className="absolute bottom-2 left-2 bg-white/90 px-2 py-0.5 font-mono text-[10px]">{index + 1}</span>
       <button
         type="button"
         {...attributes}
         {...listeners}
-        className="absolute right-2 top-2 grid size-9 cursor-grab touch-none place-items-center rounded-full bg-white/90 active:cursor-grabbing"
+        className="absolute right-2 top-2 grid size-9 cursor-grab touch-none place-items-center bg-white/90 active:cursor-grabbing"
         aria-label="Перетащить"
       >
         <GripVertical className="size-4" />
@@ -71,7 +71,7 @@ function Tile({ m, index, onDelete, cover }: { m: MediaView; index: number; onDe
       <button
         type="button"
         onClick={onDelete}
-        className="absolute bottom-2 right-2 grid size-9 place-items-center rounded-full bg-white/90 text-danger"
+        className="absolute bottom-2 right-2 grid size-9 place-items-center bg-white/90 text-danger"
         aria-label="Удалить фото"
       >
         <Trash2 className="size-4" />
@@ -166,7 +166,7 @@ export function MediaManager({
               }}
               disabled={progress !== null}
               className={cn(
-                "relative flex aspect-[4/3] flex-col items-center justify-center gap-2 overflow-hidden rounded-xl border-2 border-dashed text-sm text-ink-3 transition-colors",
+                "relative flex aspect-[4/3] flex-col items-center justify-center gap-2 overflow-hidden border-2 border-dashed text-sm text-ink-3 transition-colors",
                 drag ? "border-ink bg-ink/5" : "border-ink/15 hover:border-ink/40",
               )}
             >
@@ -239,11 +239,11 @@ export function SingleImage({
       <button
         type="button"
         onClick={() => input.current?.click()}
-        className={cn("relative w-full overflow-hidden rounded-xl border-2 border-dashed border-ink/15 text-sm text-ink-3", aspect)}
+        className={cn("relative w-full overflow-hidden border-2 border-dashed border-ink/15 text-sm text-ink-3", aspect)}
       >
         {value ? <Picture media={value} alt="" sizes="400px" className="absolute inset-0" /> : <span className="grid h-full place-items-center">Выбрать изображение</span>}
         {busy && <span className="absolute inset-0 grid place-items-center bg-white/70">Загрузка…</span>}
-        {value && !busy && <span className="absolute bottom-2 right-2 rounded-full bg-white/90 px-3 py-1 text-xs text-ink">Заменить</span>}
+        {value && !busy && <span className="absolute bottom-2 right-2 bg-white/90 px-3 py-1 text-xs text-ink">Заменить</span>}
       </button>
       <input ref={input} type="file" accept="image/*" hidden onChange={(e) => e.target.files?.[0] && pick(e.target.files[0])} />
     </div>

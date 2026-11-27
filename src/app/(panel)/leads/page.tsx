@@ -3,7 +3,7 @@ import { siteUrl } from "@/lib/api";
 import { PageHeader } from "@/components/admin/ui";
 import { LeadsBoard } from "@/components/admin/LeadsBoard";
 
-// Страница за авторизацией, данные всегда свежие — мгновенная навигация не нужна.
+// Страница за авторизацией, данные всегда свежие - мгновенная навигация не нужна.
 export const instant = false;
 
 export const metadata = { title: "Заявки" };

@@ -58,7 +58,7 @@ export function DictionaryEditor({
     >
       <div className="space-y-3">
         {rows.map((r, i) => (
-          <div key={r.id ?? `new-${i}`} className="grid gap-2 rounded-xl border border-ink/8 bg-white p-3 sm:grid-cols-[1fr_auto] sm:items-end">
+          <div key={r.id ?? `new-${i}`} className="grid gap-2 border border-ink/8 bg-white p-3 sm:grid-cols-[1fr_auto] sm:items-end">
             <I18nField label={`${i + 1}.`} value={r.name} onChange={(name) => update(rows.map((x, k) => (k === i ? { ...x, name } : x)))} />
             <div className="flex gap-1 sm:mb-6">
               <Button variant="ghost" size="sm" onClick={() => move(i, -1)} aria-label="Выше">

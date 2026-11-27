@@ -43,7 +43,7 @@ export function UsersManager({ me, users }: { me: U; users: U[] }) {
       </Section>
 
       <Section title="Пользователи" description={me.role === "owner" ? "Менеджеры работают с объектами и заявками. Владелец дополнительно управляет доступом." : "Добавлять пользователей может только владелец."}>
-        <ul className="divide-y divide-ink/8 rounded-xl border border-ink/8 bg-white">
+        <ul className="divide-y divide-ink/8 border border-ink/8 bg-white">
           {users.map((u) => (
             <li key={u.id} className="flex items-center gap-3 p-3">
               <span className="min-w-0 flex-1">
@@ -52,7 +52,7 @@ export function UsersManager({ me, users }: { me: U; users: U[] }) {
                 </span>
                 <span className="block truncate text-sm text-ink-3">{u.email}</span>
               </span>
-              <span className="rounded-full bg-ink/5 px-2.5 py-1 font-mono text-[11px] uppercase">{u.role === "owner" ? "владелец" : "менеджер"}</span>
+              <span className="bg-ink/5 px-2.5 py-1 font-mono text-[11px] uppercase">{u.role === "owner" ? "владелец" : "менеджер"}</span>
               {me.role === "owner" && u.id !== me.id && (
                 <Button
                   variant="danger"
@@ -71,7 +71,7 @@ export function UsersManager({ me, users }: { me: U; users: U[] }) {
           ))}
         </ul>
         {me.role === "owner" && (
-          <div className="space-y-4 rounded-xl border border-dashed border-ink/15 p-4">
+          <div className="space-y-4 border border-dashed border-ink/15 p-4">
             <p className="text-sm font-medium">Добавить пользователя</p>
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Имя">

@@ -29,7 +29,7 @@ export function Button({ variant = "primary", size = "md", loading, className, c
       {...rest}
       disabled={disabled || loading}
       className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-full font-medium transition-colors disabled:opacity-50",
+        "inline-flex items-center justify-center gap-2 font-medium transition-colors disabled:opacity-50",
         size === "md" ? "h-11 px-5 text-[0.92rem]" : "h-9 px-3.5 text-sm",
         variant === "primary" && "bg-ink text-white hover:bg-stage-3",
         variant === "line" && "border border-ink/20 hover:border-ink",
@@ -38,7 +38,7 @@ export function Button({ variant = "primary", size = "md", loading, className, c
         className,
       )}
     >
-      {loading && <span className="size-4 animate-spin rounded-full border-2 border-current border-t-transparent" />}
+      {loading && <span className="size-4 animate-spin border-2 border-current border-t-transparent" />}
       {children}
     </button>
   );
@@ -47,7 +47,7 @@ export function Button({ variant = "primary", size = "md", loading, className, c
 /* ---------- поля ---------- */
 
 const fieldBase =
-  "w-full rounded-xl border border-ink/12 bg-white px-3.5 text-[0.95rem] outline-none transition-colors placeholder:text-ink-3/70 focus:border-ink";
+  "w-full border border-ink/12 bg-white px-3.5 text-[0.95rem] outline-none transition-colors placeholder:text-ink-3/70 focus:border-ink";
 
 export function Field({ label, hint, error, children, className }: { label?: ReactNode; hint?: ReactNode; error?: string; children: ReactNode; className?: string }) {
   return (
@@ -103,8 +103,8 @@ export function NumberInput({
 export function Toggle({ checked, onChange, label, hint }: { checked: boolean; onChange: (v: boolean) => void; label: ReactNode; hint?: ReactNode }) {
   return (
     <label className="flex cursor-pointer items-start gap-3 py-1">
-      <span className={cn("relative mt-0.5 h-6 w-11 shrink-0 rounded-full transition-colors", checked ? "bg-ok" : "bg-ink/15")}>
-        <span className={cn("absolute top-0.5 size-5 rounded-full bg-white shadow transition-transform", checked ? "translate-x-[22px]" : "translate-x-0.5")} />
+      <span className={cn("relative mt-0.5 h-6 w-11 shrink-0 transition-colors", checked ? "bg-ink" : "bg-ink/15")}>
+        <span className={cn("absolute top-0.5 size-5 bg-white shadow transition-transform", checked ? "translate-x-[22px]" : "translate-x-0.5")} />
       </span>
       <input type="checkbox" className="sr-only" checked={checked} onChange={(e) => onChange(e.target.checked)} />
       <span>
@@ -153,7 +153,7 @@ export function I18nField({
           {label}
           {required && <span className="text-danger"> *</span>}
         </label>
-        <div className="flex rounded-full bg-ink/5 p-0.5 text-xs" role="tablist">
+        <div className="flex gap-1 text-xs" role="tablist">
           {LANGS.map((l) => {
             const filled = !!value[l.key]?.trim();
             return (
@@ -163,10 +163,15 @@ export function I18nField({
                 role="tab"
                 aria-selected={lang === l.key}
                 onClick={() => setLang(l.key)}
-                className={cn("flex items-center gap-1 rounded-full px-2.5 py-1 font-mono transition-colors", lang === l.key ? "bg-white shadow-sm" : "text-ink-3")}
+                title={filled ? "заполнено" : "пусто - на сайте будет русский текст"}
+                className={cn(
+                  "px-2.5 py-1 font-mono transition-colors",
+                  lang === l.key ? "border-b-2 border-ink" : "border-b-2 border-transparent",
+                  // заполненность - весом подписи: пустой язык тонкий и зачёркнут
+                  filled ? "font-semibold text-ink" : "text-ink-3 line-through decoration-1",
+                )}
               >
                 {l.label}
-                <span className={cn("size-1.5 rounded-full", filled ? "bg-ok" : "bg-ink/20")} />
               </button>
             );
           })}
@@ -178,7 +183,7 @@ export function I18nField({
         <Input id={id} value={current} onChange={(e) => set(e.target.value)} placeholder={lang === "ru" ? placeholder : value.ru || placeholder} />
       )}
       <div className="mt-1.5 flex items-center justify-between gap-3 text-xs text-ink-3">
-        <span>{lang !== "ru" && !current ? "Пусто — на сайте покажется русский текст" : hint}</span>
+        <span>{lang !== "ru" && !current ? "Пусто - на сайте покажется русский текст" : hint}</span>
         {lang !== "ru" && !current && value.ru && (
           <button type="button" className="shrink-0 underline underline-offset-2" onClick={() => set(value.ru)}>
             Скопировать из RU
@@ -193,7 +198,7 @@ export function I18nField({
 
 export function Section({ title, description, children, actions, id }: { title: ReactNode; description?: ReactNode; children: ReactNode; actions?: ReactNode; id?: string }) {
   return (
-    <section id={id} className="scroll-mt-24 rounded-2xl border border-ink/8 bg-white/70 p-4 sm:p-6">
+    <section id={id} className="scroll-mt-24 border border-ink/8 bg-white/70 p-4 sm:p-6">
       <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="text-lg font-medium tracking-[-0.02em]">{title}</h2>
@@ -241,7 +246,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           <div
             key={t.id}
             className={cn(
-              "pointer-events-auto rounded-full px-5 py-3 text-sm shadow-[0_12px_30px_-12px_rgba(0,0,0,.45)] animate-in",
+              "pointer-events-auto px-5 py-3 text-sm shadow-[0_12px_30px_-12px_rgba(0,0,0,.45)] animate-in",
               t.tone === "ok" ? "bg-ink text-white" : "bg-danger text-white",
             )}
           >
@@ -269,7 +274,7 @@ export function useAction() {
         toast(r.error, "error");
         return r;
       } catch (e) {
-        toast("Не удалось сохранить — проверьте соединение", "error");
+        toast("Не удалось сохранить - проверьте соединение", "error");
         throw e;
       } finally {
         setPending(false);

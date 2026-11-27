@@ -10,7 +10,7 @@ import type {
 } from "@/shared/contract";
 import { adminApi } from "./api";
 
-/** Данные админки — всегда свежие, напрямую из API бэкенда. */
+/** Данные админки - всегда свежие, напрямую из API бэкенда. */
 
 export type { AdminLead, AdminPropertyRow };
 

@@ -70,5 +70,5 @@ export function MapPicker({
     if (lat != null && lng != null && marker.current) marker.current.setLngLat([lng, lat]);
   }, [lat, lng]);
 
-  return <div ref={box} className="h-72 w-full overflow-hidden rounded-xl bg-ink/5 sm:h-96" />;
+  return <div ref={box} className="h-72 w-full overflow-hidden bg-ink/5 sm:h-96" />;
 }

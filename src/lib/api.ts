@@ -24,7 +24,7 @@ export async function getToken(): Promise<string | undefined> {
   return (await cookies()).get(TOKEN_COOKIE)?.value;
 }
 
-/** Запрос к /admin/* бэкенда. Без токена или с просроченным — на страницу входа. */
+/** Запрос к /admin/* бэкенда. Без токена или с просроченным - на страницу входа. */
 export async function adminApi<T>(path: string, init: RequestInit = {}): Promise<T> {
   const token = await getToken();
   if (!token) redirect("/login");
@@ -44,7 +44,7 @@ export async function adminApi<T>(path: string, init: RequestInit = {}): Promise
   return body as T;
 }
 
-/** Без токена — только для входа. */
+/** Без токена - только для входа. */
 export async function publicAdminApi<T>(path: string, body: unknown): Promise<T> {
   const res = await fetch(`${backendUrl()}/admin${path}`, {
     method: "POST",

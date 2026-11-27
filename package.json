@@ -2,7 +2,7 @@
   "name": "rent-platform-admin",
   "version": "0.1.0",
   "private": true,
-  "description": "Админка ORYN — отдельный сайт владельца. Данные — через API бэкенда (RENT_platform_backend).",
+  "description": "Админка ORYN - отдельный сайт владельца. Данные - через API бэкенда (RENT_platform_backend).",
   "scripts": {
     "preinstall": "npx --yes only-allow pnpm",
     "dev": "next dev --port 3001",
