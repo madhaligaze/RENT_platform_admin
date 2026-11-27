@@ -16,7 +16,7 @@ BACKEND_URL=http://localhost:4000 pnpm dev    # http://localhost:3001
 
 ## Railway
 
-Сервис из этого репозитория, сборка по `Dockerfile` (`railway.json`). Переменные — `.env.example`:
+Сервис из этого репозитория, сборка по `Dockerfile`, проверка живости — `/api/health` (настройки хранятся в самом сервисе Railway, без `railway.json`). Переменные — `.env.example`:
 
 - `BACKEND_URL` — внутренний адрес бэкенда: `http://${{backend.RAILWAY_PRIVATE_DOMAIN}}:${{backend.PORT}}`
 - `SITE_URL` — публичный адрес витрины
