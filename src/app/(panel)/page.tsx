@@ -69,7 +69,7 @@ export default async function Dashboard() {
                   <Link href="/leads" className="flex items-center gap-3 py-3">
                     <span className="min-w-0 flex-1">
                       <span className={cn("block truncate", l.status === "new" && "font-semibold")}>{l.name}</span>
-                      <span className="block truncate text-sm text-ink-3">{l.property ? `${l.property.code} · ${l.property.title}` : "Общая заявка"}</span>
+                      <span className="block truncate text-sm text-ink-3">{l.property ? `${l.property.code} ${l.property.title}` : "Общая заявка"}</span>
                     </span>
                     <span className="shrink-0 text-right">
                       <span className={cn("block font-mono text-[11px] uppercase tracking-wide", leadStatusMeta[l.status].cls)}>

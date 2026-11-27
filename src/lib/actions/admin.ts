@@ -20,7 +20,7 @@ async function call<T>(fn: () => Promise<T>): Promise<ActionResult<T>> {
     unstable_rethrow(e); // redirect() на вход при истёкшей сессии
     if (e instanceof ApiError) return { ok: false, error: e.message };
     console.error("[admin]", e);
-    return { ok: false, error: "Нет связи с сервером - попробуйте ещё раз" };
+    return { ok: false, error: "Нет связи с сервером, попробуйте ещё раз" };
   }
 }
 
@@ -36,7 +36,7 @@ export async function login(_prev: { error?: string; email?: string } | undefine
     const r = await publicAdminApi<{ token: string; maxAge: number }>("/auth/login", { email, password });
     await setToken(r.token, r.maxAge);
   } catch (e) {
-    return { error: e instanceof ApiError ? e.message : "Сервер недоступен - попробуйте позже", email };
+    return { error: e instanceof ApiError ? e.message : "Сервер недоступен, попробуйте позже", email };
   }
   redirect(next.startsWith("/") && !next.startsWith("//") ? next : "/");
 }

@@ -14,7 +14,7 @@ export default async function TypesPage() {
     <div className="max-w-4xl">
       <PageHeader
         title="Типы помещений"
-        description="Офисы, склады, торговые… Для каждого типа - свой цвет, обложка и набор характеристик. Порядок здесь = порядок на сайте."
+        description="Офисы, склады, торговые… У каждого типа своя обложка и набор характеристик. Порядок здесь такой же, как на сайте."
       />
       <TypesEditor types={rows} />
     </div>

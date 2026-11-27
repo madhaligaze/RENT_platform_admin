@@ -11,7 +11,7 @@ export default async function UsersPage() {
   const { me, users } = await getUsers();
   return (
     <div>
-      <PageHeader title="Доступ" description="Кто может входить в админку." />
+      <PageHeader title="Доступ" description="Кто может входить в личный кабинет." />
       <UsersManager me={me} users={users} />
     </div>
   );

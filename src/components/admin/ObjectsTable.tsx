@@ -117,17 +117,17 @@ export function ObjectsTable({
                   )}
                 </Link>
                 <Link href={`/objects/${r.id}`} className="min-w-0">
-                  <span className="flex items-center gap-2 font-mono text-xs text-ink-3">
-                    <span className="size-2" style={{ background: t?.color }} />
-                    {r.code} · {t?.name}
+                  <span className="flex gap-3 font-mono text-xs text-ink-3">
+                    <span>{r.code}</span>
+                    <span>{t?.name}</span>
                   </span>
                   <span className="mt-0.5 block truncate text-[1.02rem]">{r.title}</span>
-                  <span className="t-num block text-sm text-ink-3">
-                    {formatArea(r.area, "ru")}
+                  <span className="t-num flex flex-wrap gap-x-4 text-sm text-ink-3">
+                    <span>{formatArea(r.area, "ru")}</span>
                     {r.price != null && r.priceMode !== "on_request" && (
-                      <> · {formatNumber(r.price, "ru")} {r.priceMode === "per_m2" ? "₸/м²" : "₸/мес"}</>
+                      <span>{formatNumber(r.price, "ru")} {r.priceMode === "per_m2" ? "₸/м²" : "₸/мес"}</span>
                     )}
-                    {r.photoCount === 0 && <span className="text-danger"> · нет фото</span>}
+                    {r.photoCount === 0 && <span className="text-danger">нет фото</span>}
                   </span>
                 </Link>
                 <div className="col-start-2 flex items-center gap-2 sm:col-start-3">

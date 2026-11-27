@@ -16,7 +16,7 @@ export default async function ObjectsPage() {
     <div className="max-w-6xl">
       <PageHeader
         title="Объекты"
-        description="Статус меняется прямо в списке - сайт обновляется сразу."
+        description="Статус меняется прямо в списке, сайт обновляется сразу."
         actions={
           <Link href="/objects/new" className="inline-flex h-11 items-center gap-2 bg-ink px-5 text-[0.92rem] font-medium text-white">
             <Plus className="size-4" /> Добавить

@@ -18,7 +18,7 @@ export function UsersManager({ me, users }: { me: U; users: U[] }) {
 
   return (
     <div className="max-w-3xl space-y-5">
-      <Section title="Мой пароль" description="После смены пароля остальные устройства выйдут из админки.">
+      <Section title="Мой пароль" description="После смены пароля остальные устройства выйдут из личного кабинета.">
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Текущий пароль">
             <Input type="password" autoComplete="current-password" value={cur} onChange={(e) => setCur(e.target.value)} />

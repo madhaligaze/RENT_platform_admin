@@ -163,7 +163,7 @@ export function I18nField({
                 role="tab"
                 aria-selected={lang === l.key}
                 onClick={() => setLang(l.key)}
-                title={filled ? "заполнено" : "пусто - на сайте будет русский текст"}
+                title={filled ? "заполнено" : "пусто, на сайте будет русский текст"}
                 className={cn(
                   "px-2.5 py-1 font-mono transition-colors",
                   lang === l.key ? "border-b-2 border-ink" : "border-b-2 border-transparent",
@@ -183,7 +183,7 @@ export function I18nField({
         <Input id={id} value={current} onChange={(e) => set(e.target.value)} placeholder={lang === "ru" ? placeholder : value.ru || placeholder} />
       )}
       <div className="mt-1.5 flex items-center justify-between gap-3 text-xs text-ink-3">
-        <span>{lang !== "ru" && !current ? "Пусто - на сайте покажется русский текст" : hint}</span>
+        <span>{lang !== "ru" && !current ? "Пусто, на сайте покажется русский текст" : hint}</span>
         {lang !== "ru" && !current && value.ru && (
           <button type="button" className="shrink-0 underline underline-offset-2" onClick={() => set(value.ru)}>
             Скопировать из RU
@@ -274,7 +274,7 @@ export function useAction() {
         toast(r.error, "error");
         return r;
       } catch (e) {
-        toast("Не удалось сохранить - проверьте соединение", "error");
+        toast("Не удалось сохранить, проверьте соединение", "error");
         throw e;
       } finally {
         setPending(false);

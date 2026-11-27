@@ -8,8 +8,9 @@ export default function LoginPage({ searchParams }: PageProps<"/login">) {
     <main className="grid min-h-svh lg:grid-cols-2">
       <div className="on-stage relative hidden flex-col justify-between overflow-hidden bg-stage p-10 text-white lg:flex">
         <span className="text-xl font-medium tracking-[-0.06em]">ORYN®</span>
-        <p className="t-display text-[clamp(4rem,9vw,9rem)]!">Админка</p>
-        <p className="t-label opacity-50">Объекты · Заявки · Контент</p>
+        <p className="t-display text-[clamp(4rem,9vw,9rem)]!">Личный кабинет</p>
+        <span aria-hidden />
+
       </div>
       <div className="flex flex-col justify-center px-5 py-12 sm:px-12">
         <div className="mx-auto w-full max-w-sm">

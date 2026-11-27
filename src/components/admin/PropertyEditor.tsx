@@ -85,7 +85,7 @@ export function PropertyEditor({ property, photos, plans, amenityIds, types, dis
   }, [s.price, s.priceMode, s.area]);
 
   const save = async () => {
-    const r = await run(() => saveProperty(s), isNew ? "Объект создан - теперь добавьте фото" : "Сохранено");
+    const r = await run(() => saveProperty(s), isNew ? "Объект создан, теперь добавьте фото" : "Сохранено");
     if (r.ok && r.data) {
       setDirty(false);
       if (isNew) router.replace(`/objects/${r.data.id}#photos`);
@@ -118,7 +118,7 @@ export function PropertyEditor({ property, photos, plans, amenityIds, types, dis
     <div className="max-w-4xl pb-24">
       <PageHeader
         title={isNew ? "Новый объект" : `${property.code}`}
-        description={isNew ? "Заполните основное и сохраните - после этого можно загрузить фото." : s.title.ru}
+        description={isNew ? "Заполните основное и сохраните, после этого можно загрузить фото." : s.title.ru}
         actions={
           property && (
             <a href={`${siteUrl}/ru/objects/${property.slug}`} target="_blank" className="inline-flex h-11 items-center gap-2 border border-ink/20 px-5 text-[0.92rem]">
@@ -161,7 +161,7 @@ export function PropertyEditor({ property, photos, plans, amenityIds, types, dis
                 </button>
               ))}
             </div>
-            <p className="mt-1.5 text-xs text-ink-3">«Скрыто» - объект не показывается на сайте, но остаётся в админке.</p>
+            <p className="mt-1.5 text-xs text-ink-3">«Скрыто»: объект не показывается на сайте, но остаётся в личном кабинете.</p>
           </div>
           <Toggle checked={s.featured ?? false} onChange={(v) => set("featured", v)} label="Избранный объект" hint="Показывается в ленте на главной странице" />
         </Section>
@@ -169,7 +169,7 @@ export function PropertyEditor({ property, photos, plans, amenityIds, types, dis
         <Section title="Название и описание" description="Русский обязателен. Пустые KZ/EN на сайте заменяются русским текстом.">
           <I18nField label="Название" required value={s.title} onChange={(v) => set("title", v)} placeholder="Офис 182 м² с видом на горы" />
           <I18nField label="Короткое описание" hint="Одна-две фразы для карточки в каталоге" value={s.summary} onChange={(v) => set("summary", v)} multiline rows={2} />
-          <I18nField label="Подробное описание" hint="Пустая строка - новый абзац" value={s.description} onChange={(v) => set("description", v)} multiline rows={7} />
+          <I18nField label="Подробное описание" hint="Пустая строка начинает новый абзац" value={s.description} onChange={(v) => set("description", v)} multiline rows={7} />
         </Section>
 
         <Section title="Площадь и цена">
@@ -309,11 +309,11 @@ export function PropertyEditor({ property, photos, plans, amenityIds, types, dis
           <p className="text-xs text-ink-3">Список удобств редактируется в разделе «Районы и удобства».</p>
         </Section>
 
-        <Section id="photos" title="Фотографии" description="Первое фото - обложка в каталоге. Порядок меняется перетаскиванием (на телефоне - удерживайте значок ⠿).">
+        <Section id="photos" title="Фотографии" description="Первое фото становится обложкой в каталоге. Порядок меняется перетаскиванием, на телефоне удерживайте значок ⠿.">
           {property ? (
             <MediaManager propertyId={property.id} kind="photo" initial={photos} hint="JPG, PNG, WebP, HEIC до 25 МБ. Фото автоматически сжимаются и нарезаются под экраны." />
           ) : (
-            <p className="bg-ink/5 p-4 text-sm text-ink-3">Сохраните объект - после этого здесь появится загрузка фото.</p>
+            <p className="bg-ink/5 p-4 text-sm text-ink-3">Сохраните объект, и здесь появится загрузка фото.</p>
           )}
         </Section>
 
@@ -364,8 +364,8 @@ export function PropertyEditor({ property, photos, plans, amenityIds, types, dis
           </div>
         </Section>
 
-        <Section title="Поисковики (SEO)" description="Необязательно. Если пусто - используются название и короткое описание.">
-          <Field label="Адрес страницы" hint="Латиница и дефисы. Пусто - сформируется из названия.">
+        <Section title="Поисковики (SEO)" description="Необязательно. Если пусто, используются название и короткое описание.">
+          <Field label="Адрес страницы" hint="Латиница и дефисы. Если пусто, адрес сформируется из названия.">
             <Input value={s.slug ?? ""} onChange={(e) => set("slug", e.target.value)} placeholder="ofis-182-m2-al-farabi" />
           </Field>
           <I18nField label="Заголовок для поисковиков" value={s.seoTitle ?? blank} onChange={(v) => set("seoTitle", v)} />

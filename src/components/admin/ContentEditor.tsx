@@ -82,7 +82,7 @@ export function ContentEditor({
           <I18nField label="Подзаголовок бренда" value={s.brand.tagline} onChange={(tagline) => patch("brand", { tagline })} />
         </Section>
 
-        <Section id="hero" title="Главный экран" description="Первое, что видит посетитель. Перенос строки в заголовке - новая строка на сайте.">
+        <Section id="hero" title="Главный экран" description="Первое, что видит посетитель. Перенос строки в заголовке переносит строку и на сайте.">
           <I18nField label="Надпись над заголовком" value={s.hero.kicker} onChange={(kicker) => patch("hero", { kicker })} />
           <I18nField label="Заголовок" multiline rows={3} value={s.hero.title} onChange={(title) => patch("hero", { title })} />
           <I18nField label="Подзаголовок" multiline rows={3} value={s.hero.subtitle} onChange={(subtitle) => patch("hero", { subtitle })} />
@@ -109,8 +109,8 @@ export function ContentEditor({
         </Section>
 
         <Section id="home" title="Тексты главной">
-          <I18nField label="Манифест - крупная фраза" multiline rows={2} value={s.home.manifestoTitle} onChange={(manifestoTitle) => patch("home", { manifestoTitle })} />
-          <I18nField label="Манифест - пояснение" multiline rows={3} value={s.home.manifestoText} onChange={(manifestoText) => patch("home", { manifestoText })} />
+          <I18nField label="Манифест: крупная фраза" multiline rows={2} value={s.home.manifestoTitle} onChange={(manifestoTitle) => patch("home", { manifestoTitle })} />
+          <I18nField label="Манифест: пояснение" multiline rows={3} value={s.home.manifestoText} onChange={(manifestoText) => patch("home", { manifestoText })} />
           <div>
             <p className="mb-2 text-sm font-medium text-ink-2">Шаги «Как арендовать»</p>
             <div className="space-y-3">
@@ -131,8 +131,8 @@ export function ContentEditor({
               <Plus className="size-4" /> Добавить шаг
             </Button>
           </div>
-          <I18nField label="Блок заявки - заголовок" value={s.home.ctaTitle} onChange={(ctaTitle) => patch("home", { ctaTitle })} />
-          <I18nField label="Блок заявки - текст" multiline rows={2} value={s.home.ctaText} onChange={(ctaText) => patch("home", { ctaText })} />
+          <I18nField label="Блок заявки: заголовок" value={s.home.ctaTitle} onChange={(ctaTitle) => patch("home", { ctaTitle })} />
+          <I18nField label="Блок заявки: текст" multiline rows={2} value={s.home.ctaText} onChange={(ctaText) => patch("home", { ctaText })} />
         </Section>
 
         <Section id="contacts" title="Контакты" description="Телефон и WhatsApp используются в кнопках связи по всему сайту.">
@@ -179,12 +179,12 @@ export function ContentEditor({
               <Send className="size-4" /> Отправить тест
             </Button>
           </div>
-          <Field label="Email для заявок" hint={smtpConfigured ? "Несколько адресов - через запятую" : "Почта не подключена: нужны настройки SMTP на сервере."}>
+          <Field label="Email для заявок" hint={smtpConfigured ? "Несколько адресов через запятую" : "Почта не подключена: нужны настройки SMTP на сервере."}>
             <Input value={s.notify.emails} onChange={(e) => patch("notify", { emails: e.target.value })} placeholder="owner@example.kz, manager@example.kz" />
           </Field>
           <I18nField
             label="Текст сообщения в WhatsApp"
-            hint="{code} - код объекта, {title} - название, {url} - ссылка"
+            hint="Подстановки: {code} код объекта, {title} название, {url} ссылка"
             multiline
             rows={2}
             value={s.notify.whatsappTemplate}

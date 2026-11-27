@@ -81,19 +81,17 @@ export function LeadsBoard({ leads, siteUrl }: { leads: AdminLead[]; siteUrl: st
                 <div className="min-w-0">
                   <p className={cn("text-lg leading-tight", l.status === "new" && "font-semibold")}>
                     {l.name}
-                    {l.company && <span className="text-ink-3"> · {l.company}</span>}
+                    {l.company && <span className="text-ink-3">, {l.company}</span>}
                   </p>
-                  <p className="mt-1 text-sm text-ink-3">
-                    {formatDateTimeKz(l.createdAt)} · {l.locale.toUpperCase()}
+                  <p className="mt-1 flex flex-wrap gap-x-4 text-sm text-ink-3">
+                    <span>{formatDateTimeKz(l.createdAt)}</span>
+                    <span>{l.locale.toUpperCase()}</span>
                     {l.property ? (
-                      <>
-                        {" · "}
-                        <a href={`${siteUrl}/ru/objects/${l.property.slug}`} target="_blank" className="underline underline-offset-2">
-                          {l.property.code} {l.property.title}
-                        </a>
-                      </>
+                      <a href={`${siteUrl}/ru/objects/${l.property.slug}`} target="_blank" className="underline underline-offset-2">
+                        {l.property.code} {l.property.title}
+                      </a>
                     ) : (
-                      " · общая заявка"
+                      <span>Общая заявка</span>
                     )}
                   </p>
                 </div>

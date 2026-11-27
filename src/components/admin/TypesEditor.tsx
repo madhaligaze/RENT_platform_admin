@@ -132,7 +132,7 @@ function TypeCard({ t, open, onToggle, onMove }: { t: TypeRow | null; open: bool
         </span>
         <button type="button" onClick={onToggle} className="min-w-0 flex-1 text-left">
           <span className="block truncate text-lg">{t ? t.plural.ru : "Новый тип"}</span>
-          {t && <span className="block text-sm text-ink-3">{t.count} объектов · {t.specTemplate.length} характеристик</span>}
+          {t && <span className="block text-sm text-ink-3">{t.count} объектов, {t.specTemplate.length} характеристик</span>}
         </button>
         {onMove && (
           <div className="hidden gap-1 sm:flex">

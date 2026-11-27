@@ -6,7 +6,8 @@ import { fontVars } from "./fonts";
 export const instant = false;
 
 export const metadata: Metadata = {
-  title: { default: "Админка", template: "%s - Админка" },
+  // Вкладка называет раздел и ничего больше, без хвоста с названием кабинета.
+  title: { default: "Личный кабинет", template: "%s" },
   robots: { index: false, follow: false },
 };
 
