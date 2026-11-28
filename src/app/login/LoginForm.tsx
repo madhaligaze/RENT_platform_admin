@@ -9,8 +9,9 @@ export function LoginForm({ next }: { next: string }) {
   return (
     <form action={action} className="mt-8 space-y-4">
       <input type="hidden" name="next" value={next} />
-      <Field label="Email">
-        <Input name="email" type="email" autoComplete="username" required autoFocus defaultValue={state?.email} key={state?.email} />
+      {/* логин может быть и не email (например, «admin» на время демонстрации): обычное поле, не type=email */}
+      <Field label="Логин или email">
+        <Input name="email" type="text" autoComplete="username" autoCapitalize="none" spellCheck={false} required autoFocus defaultValue={state?.email} key={state?.email} />
       </Field>
       <Field label="Пароль" error={state?.error}>
         <Input name="password" type="password" autoComplete="current-password" required />
