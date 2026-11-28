@@ -1,17 +1,11 @@
-import { Inter_Tight, JetBrains_Mono } from "next/font/google";
+import { Golos_Text } from "next/font/google";
 
-export const interTight = Inter_Tight({
+/** Та же гарнитура, что на витрине (docs/design-references.md в репозитории витрины). */
+export const golos = Golos_Text({
   subsets: ["latin", "latin-ext", "cyrillic", "cyrillic-ext"],
-  weight: ["300", "400", "500"],
-  variable: "--font-inter-tight",
+  weight: ["400", "500", "600"],
+  variable: "--font-golos",
   display: "swap",
 });
 
-export const jetbrains = JetBrains_Mono({
-  subsets: ["latin", "cyrillic", "cyrillic-ext"],
-  weight: ["400", "500"],
-  variable: "--font-jetbrains",
-  display: "swap",
-});
-
-export const fontVars = `${interTight.variable} ${jetbrains.variable}`;
+export const fontVars = golos.variable;

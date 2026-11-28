@@ -1,11 +1,20 @@
 @import "tailwindcss";
 @import "../shared/styles/tokens.css";
 
-/* Админка: спокойная рабочая поверхность в палитре витрины. */
-body {
-  background: var(--color-paper);
-  font-size: 1rem;
-  letter-spacing: -0.01em;
+/* Личный кабинет: спокойная рабочая поверхность в палитре витрины.
+   Всё в слоях: правило вне слоя молча отменяет утилиты Tailwind (CLAUDE.md, «Ловушка каскада»). */
+@layer base {
+  body {
+    background: var(--color-paper);
+    font-size: 1rem;
+    letter-spacing: 0;
+  }
+}
+
+@layer components {
+  .animate-in {
+    animation: toast-in 0.35s var(--ease-out-quint);
+  }
 }
 
 @keyframes toast-in {
@@ -13,7 +22,4 @@ body {
     opacity: 0;
     transform: translateY(12px) scale(0.98);
   }
-}
-.animate-in {
-  animation: toast-in 0.35s var(--ease-out-quint);
 }

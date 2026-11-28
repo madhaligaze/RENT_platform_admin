@@ -1,27 +1,24 @@
 import { Suspense } from "react";
 import { LoginForm } from "./LoginForm";
 
-export const metadata = { title: "Вход" };
+export const metadata = { title: "Вход в личный кабинет" };
 
+/**
+ * Вход. Раньше слева была чёрная половина экрана с надписью «Личный кабинет» во всю высоту:
+ * шаблонная раскладка, которая ничего не сообщает. Здесь только то, что нужно для входа.
+ */
 export default function LoginPage({ searchParams }: PageProps<"/login">) {
   return (
-    <main className="grid min-h-svh lg:grid-cols-2">
-      <div className="on-stage relative hidden flex-col justify-between overflow-hidden bg-stage p-10 text-white lg:flex">
-        <span className="text-xl font-medium tracking-[-0.06em]">ORYN®</span>
-        <p className="t-display text-[clamp(4rem,9vw,9rem)]!">Личный кабинет</p>
-        <span aria-hidden />
-
-      </div>
-      <div className="flex flex-col justify-center px-5 py-12 sm:px-12">
-        <div className="mx-auto w-full max-w-sm">
-          <h1 className="text-[2.2rem] font-light leading-none tracking-[-0.045em]">Вход</h1>
-          <p className="mt-3 text-ink-3">Для владельца и менеджеров.</p>
-          <Suspense>
-            {searchParams.then((sp) => (
-              <LoginForm next={typeof sp.next === "string" ? sp.next : "/"} />
-            ))}
-          </Suspense>
-        </div>
+    <main className="flex min-h-svh flex-col px-5 py-6 sm:px-10">
+      <span className="text-xl font-medium tracking-[-0.03em]">ORYN</span>
+      <div className="my-auto w-full max-w-sm self-center py-12">
+        <h1 className="text-[2rem] leading-none tracking-[-0.03em]">Личный кабинет</h1>
+        <p className="mt-3 text-ink-3">Вход для владельца и менеджеров.</p>
+        <Suspense>
+          {searchParams.then((sp) => (
+            <LoginForm next={typeof sp.next === "string" ? sp.next : "/"} />
+          ))}
+        </Suspense>
       </div>
     </main>
   );

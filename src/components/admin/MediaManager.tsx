@@ -57,8 +57,8 @@ function Tile({ m, index, onDelete, cover }: { m: MediaView; index: number; onDe
       className={cn("group relative aspect-[4/3] overflow-hidden bg-ink/5", isDragging && "z-10 opacity-80 shadow-2xl")}
     >
       <Picture media={m} alt="" sizes="240px" className="absolute inset-0" />
-      {cover && <span className="absolute left-2 top-2 bg-ink px-2 py-0.5 font-mono text-[10px] uppercase text-white">Обложка</span>}
-      <span className="absolute bottom-2 left-2 bg-white/90 px-2 py-0.5 font-mono text-[10px]">{index + 1}</span>
+      {cover && <span className="absolute left-2 top-2 bg-ink px-2 py-0.5 text-xs text-white">Обложка</span>}
+      <span className="t-num absolute bottom-2 left-2 bg-white/90 px-2 py-0.5 text-xs">{index + 1}</span>
       <button
         type="button"
         {...attributes}

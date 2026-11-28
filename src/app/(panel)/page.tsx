@@ -44,7 +44,7 @@ export default async function Dashboard() {
         {stats.map((s) => (
           <Link key={s.label} href={s.href} className="border border-ink/8 bg-white/70 p-5 transition-colors hover:border-ink/30">
             <span className={cn("block text-sm", s.urgent ? "font-semibold text-ink" : "text-ink-3")}>{s.label}</span>
-            <span className={cn("t-num mt-3 block text-[2.8rem] leading-none tracking-[-0.05em]", s.urgent ? "font-medium" : "font-light")}>
+            <span className={cn("t-num mt-3 block text-[2.5rem] leading-none tracking-[-0.03em]", s.urgent ? "font-semibold" : "font-normal")}>
               {s.value}
             </span>
             {s.sub && <span className="mt-1 block text-sm text-ink-3">{s.sub}</span>}
@@ -72,10 +72,10 @@ export default async function Dashboard() {
                       <span className="block truncate text-sm text-ink-3">{l.property ? `${l.property.code} ${l.property.title}` : "Общая заявка"}</span>
                     </span>
                     <span className="shrink-0 text-right">
-                      <span className={cn("block font-mono text-[11px] uppercase tracking-wide", leadStatusMeta[l.status].cls)}>
+                      <span className={cn("block text-sm", leadStatusMeta[l.status].cls)}>
                         {leadStatusMeta[l.status].label}
                       </span>
-                      <span className="block font-mono text-xs text-ink-3">{formatDateTimeKz(l.createdAt)}</span>
+                      <span className="t-num block text-xs text-ink-3">{formatDateTimeKz(l.createdAt)}</span>
                     </span>
                   </Link>
                 </li>
@@ -93,7 +93,7 @@ export default async function Dashboard() {
                 <li key={p.id}>
                   <Link href={`/objects/${p.id}`} className="flex items-center justify-between gap-3 py-3 hover:text-ink-3">
                     <span className="truncate">
-                      <span className="font-mono text-xs text-ink-3">{p.code}</span> {p.title}
+                      <span className="t-num text-sm text-ink-3">{p.code}</span> {p.title}
                     </span>
                     <span className="shrink-0 text-sm text-danger">нет фото</span>
                   </Link>

@@ -47,9 +47,9 @@ export function AdminShell({ children, user, newLeads, siteUrl }: Props) {
       <div className="min-h-svh lg:grid lg:grid-cols-[248px_1fr]">
         {/* Десктоп: боковое меню */}
         <aside className="sticky top-0 hidden h-svh flex-col border-r border-ink/8 bg-concrete/60 p-4 lg:flex">
-          <Link href="/" className="mb-8 px-2 pt-1 text-xl font-medium tracking-[-0.06em]">
-            ORYN<span className="align-super text-[0.5em]">®</span>
-            <span className="ml-2 align-middle font-mono text-[10px] uppercase tracking-wider text-ink-3">admin</span>
+          <Link href="/" className="mb-8 px-2 pt-1 text-xl font-medium tracking-[-0.03em]">
+            ORYN
+            <span className="mt-0.5 block text-sm font-normal tracking-normal text-ink-3">Личный кабинет</span>
           </Link>
           <nav className="space-y-0.5">
             {nav.map((n) => (
@@ -65,7 +65,7 @@ export function AdminShell({ children, user, newLeads, siteUrl }: Props) {
                 <n.icon className="size-[18px]" strokeWidth={1.6} />
                 {/* новые заявки - жирной подписью и числом, без цветной плашки */}
                 <span className={cn("flex-1", n.badge && newLeads > 0 && "font-semibold")}>{n.label}</span>
-                {n.badge && newLeads > 0 && <span className="t-num font-mono text-sm font-semibold">{newLeads}</span>}
+                {n.badge && newLeads > 0 && <span className="t-num text-sm font-semibold">{newLeads}</span>}
               </Link>
             ))}
           </nav>
@@ -87,8 +87,8 @@ export function AdminShell({ children, user, newLeads, siteUrl }: Props) {
 
         {/* Телефон: шапка */}
         <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-ink/8 bg-paper/90 px-4 backdrop-blur lg:hidden">
-          <Link href="/" className="text-lg font-medium tracking-[-0.06em]">
-            ORYN<span className="ml-1.5 font-mono text-[10px] uppercase tracking-wider text-ink-3">admin</span>
+          <Link href="/" className="text-lg font-medium tracking-[-0.03em]">
+            ORYN<span className="ml-2 text-sm font-normal tracking-normal text-ink-3">Личный кабинет</span>
           </Link>
           <a href={`${siteUrl}/ru`} target="_blank" className="flex items-center gap-1.5 text-sm text-ink-3">
             Сайт <ExternalLink className="size-4" />
@@ -110,7 +110,7 @@ export function AdminShell({ children, user, newLeads, siteUrl }: Props) {
                 <n.icon className="size-5" strokeWidth={isActive(n.href, n.exact) ? 2 : 1.6} />
                 <span className={cn(n.badge && newLeads > 0 && "font-semibold text-ink")}>
                   {n.label.split(" ")[0]}
-                  {n.badge && newLeads > 0 && <span className="t-num font-mono"> {newLeads}</span>}
+                  {n.badge && newLeads > 0 && <span className="t-num"> {newLeads}</span>}
                 </span>
               </Link>
             ))}

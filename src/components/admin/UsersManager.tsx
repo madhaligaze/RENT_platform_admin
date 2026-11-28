@@ -52,7 +52,7 @@ export function UsersManager({ me, users }: { me: U; users: U[] }) {
                 </span>
                 <span className="block truncate text-sm text-ink-3">{u.email}</span>
               </span>
-              <span className="bg-ink/5 px-2.5 py-1 font-mono text-[11px] uppercase">{u.role === "owner" ? "владелец" : "менеджер"}</span>
+              <span className="text-sm text-ink-3">{u.role === "owner" ? "владелец" : "менеджер"}</span>
               {me.role === "owner" && u.id !== me.id && (
                 <Button
                   variant="danger"

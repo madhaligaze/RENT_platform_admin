@@ -76,19 +76,19 @@ export function ContentEditor({
       </nav>
       <div className="max-w-3xl space-y-5">
         <Section id="brand" title="Бренд">
-          <Field label="Название" hint="Показывается в шапке и огромными буквами в подвале">
+          <Field label="Название" hint="Показывается в шапке и подвале">
             <Input value={s.brand.name} onChange={(e) => patch("brand", { name: e.target.value })} />
           </Field>
           <I18nField label="Подзаголовок бренда" value={s.brand.tagline} onChange={(tagline) => patch("brand", { tagline })} />
         </Section>
 
-        <Section id="hero" title="Главный экран" description="Первое, что видит посетитель. Перенос строки в заголовке переносит строку и на сайте.">
+        <Section id="hero" title="Главный экран" description="Первое, что видит посетитель. Заголовок лучше делать фактом (что сдаётся и где), а не слоганом: его читают при каждом визите. Строки переносятся сами по ширине экрана.">
           <I18nField label="Надпись над заголовком" value={s.hero.kicker} onChange={(kicker) => patch("hero", { kicker })} />
-          <I18nField label="Заголовок" multiline rows={3} value={s.hero.title} onChange={(title) => patch("hero", { title })} />
+          <I18nField label="Заголовок" multiline rows={2} value={s.hero.title} onChange={(title) => patch("hero", { title })} />
           <I18nField label="Подзаголовок" multiline rows={3} value={s.hero.subtitle} onChange={(subtitle) => patch("hero", { subtitle })} />
           <div className="grid gap-4 sm:grid-cols-[2fr_1fr]">
             <SingleImage
-              label="Фото для компьютера (горизонтальное)"
+              label="Фото для компьютера: панорама на всю ширину под заголовком"
               value={desk}
               onChange={(m) => {
                 setDesk(m);
@@ -97,27 +97,27 @@ export function ContentEditor({
               aspect="aspect-[21/9]"
             />
             <SingleImage
-              label="Фото для телефона (вертикальное)"
+              label="Фото для телефона: вертикальное, 4 к 5"
               value={mob}
               onChange={(m) => {
                 setMob(m);
                 setDirty(true);
               }}
-              aspect="aspect-[9/14]"
+              aspect="aspect-[4/5]"
             />
           </div>
         </Section>
 
         <Section id="home" title="Тексты главной">
-          <I18nField label="Манифест: крупная фраза" multiline rows={2} value={s.home.manifestoTitle} onChange={(manifestoTitle) => patch("home", { manifestoTitle })} />
-          <I18nField label="Манифест: пояснение" multiline rows={3} value={s.home.manifestoText} onChange={(manifestoText) => patch("home", { manifestoText })} />
+          <I18nField label="Условия работы: заголовок" multiline rows={2} value={s.home.manifestoTitle} onChange={(manifestoTitle) => patch("home", { manifestoTitle })} />
+          <I18nField label="Условия работы: пояснение" multiline rows={3} value={s.home.manifestoText} onChange={(manifestoText) => patch("home", { manifestoText })} />
           <div>
-            <p className="mb-2 text-sm font-medium text-ink-2">Шаги «Как арендовать»</p>
+            <p className="mb-2 text-sm font-medium text-ink-2">Шаги аренды (список рядом с условиями)</p>
             <div className="space-y-3">
               {s.home.steps.map((st, i) => (
                 <div key={i} className="space-y-3 border border-ink/8 bg-white p-3">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs text-ink-3">ШАГ {String(i + 1).padStart(2, "0")}</span>
+                    <span className="text-sm text-ink-3">Шаг {i + 1}</span>
                     <Button variant="danger" size="sm" onClick={() => patch("home", { steps: s.home.steps.filter((_, k) => k !== i) })} aria-label="Удалить шаг">
                       <Trash2 className="size-4" />
                     </Button>

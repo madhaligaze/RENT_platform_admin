@@ -38,7 +38,7 @@ function FieldEditor({ f, onChange, onRemove, onMove }: { f: SpecField; onChange
       </div>
       <div className="grid gap-4 sm:grid-cols-3">
         <Field label="Ключ" hint="Латиница, не меняйте после заполнения объектов">
-          <Input value={f.key} onChange={(e) => onChange({ ...f, key: e.target.value.replace(/[^a-zA-Z0-9_]/g, "") })} className="font-mono text-sm" />
+          <Input value={f.key} onChange={(e) => onChange({ ...f, key: e.target.value.replace(/[^a-zA-Z0-9_]/g, "") })} className="text-sm" />
         </Field>
         {f.kind === "number" && (
           <Field label="Единица" hint="м², кВт, т/м², шт…">

@@ -117,7 +117,7 @@ export function ObjectsTable({
                   )}
                 </Link>
                 <Link href={`/objects/${r.id}`} className="min-w-0">
-                  <span className="flex gap-3 font-mono text-xs text-ink-3">
+                  <span className="t-num flex gap-3 text-sm text-ink-3">
                     <span>{r.code}</span>
                     <span>{t?.name}</span>
                   </span>

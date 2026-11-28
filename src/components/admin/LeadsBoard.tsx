@@ -63,7 +63,7 @@ export function LeadsBoard({ leads, siteUrl }: { leads: AdminLead[]; siteUrl: st
             className={cn("flex h-10 shrink-0 items-center gap-2 border px-4 text-sm", filter === s ? "border-ink font-semibold text-ink" : "border-ink/12 bg-white text-ink-2")}
           >
             {s ? leadStatusMeta[s].label : "Все"}
-            <span className="font-mono text-xs opacity-60">{s ? (counts[s] ?? 0) : leads.length}</span>
+            <span className="t-num text-xs opacity-60">{s ? (counts[s] ?? 0) : leads.length}</span>
           </button>
         ))}
       </div>

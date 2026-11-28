@@ -104,7 +104,7 @@ export function Toggle({ checked, onChange, label, hint }: { checked: boolean; o
   return (
     <label className="flex cursor-pointer items-start gap-3 py-1">
       <span className={cn("relative mt-0.5 h-6 w-11 shrink-0 transition-colors", checked ? "bg-ink" : "bg-ink/15")}>
-        <span className={cn("absolute top-0.5 size-5 bg-white shadow transition-transform", checked ? "translate-x-[22px]" : "translate-x-0.5")} />
+        <span className={cn("absolute top-0.5 size-5 bg-white transition-transform", checked ? "translate-x-[22px]" : "translate-x-0.5")} />
       </span>
       <input type="checkbox" className="sr-only" checked={checked} onChange={(e) => onChange(e.target.checked)} />
       <span>
@@ -165,7 +165,7 @@ export function I18nField({
                 onClick={() => setLang(l.key)}
                 title={filled ? "заполнено" : "пусто, на сайте будет русский текст"}
                 className={cn(
-                  "px-2.5 py-1 font-mono transition-colors",
+                  "px-2.5 py-1 transition-colors",
                   lang === l.key ? "border-b-2 border-ink" : "border-b-2 border-transparent",
                   // заполненность - весом подписи: пустой язык тонкий и зачёркнут
                   filled ? "font-semibold text-ink" : "text-ink-3 line-through decoration-1",
@@ -215,7 +215,7 @@ export function PageHeader({ title, description, actions }: { title: ReactNode; 
   return (
     <div className="mb-6 flex flex-wrap items-end justify-between gap-4 lg:mb-8">
       <div>
-        <h1 className="text-[1.9rem] font-light leading-none tracking-[-0.045em] lg:text-[2.6rem]">{title}</h1>
+        <h1 className="text-[1.75rem] leading-none tracking-[-0.03em] lg:text-[2.25rem]">{title}</h1>
         {description && <p className="mt-2 max-w-[60ch] text-ink-3">{description}</p>}
       </div>
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}

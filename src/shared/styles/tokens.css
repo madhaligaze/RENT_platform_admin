@@ -1,7 +1,8 @@
 /* АВТОКОПИЯ из /shared основного репозитория - правьте там и запустите `pnpm sync:shared`. */
 /*
-  ORYN - общие токены витрины и админки.
-  Светлые главы - «бетон», тёмные - «сцена». Цвета категорий приходят из БД.
+  ORYN - общие токены витрины и личного кабинета.
+  Светлые главы - «бетон», тёмные - «сцена». Интерфейс без цвета: цвет на странице несут
+  только фотографии помещений (ведущий референс Freitag, см. docs/design-references.md).
   Подключается после `@import "tailwindcss"` в globals.css каждого приложения.
 */
 
@@ -22,8 +23,9 @@
      Зелёного «всё хорошо» и жёлтого «внимание» в палитре нет намеренно. */
   --color-danger: #e5484d;
 
-  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  /* Одна гарнитура на всё, включая цифры и коды объектов (Freitag, teenage engineering).
+     Моноширинного шрифта нет намеренно: моно-подписи капслоком узнаются как генерация. */
+  --font-sans: var(--font-golos), "Helvetica Neue", Arial, sans-serif;
 
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
@@ -59,7 +61,7 @@
     font-family: var(--font-sans);
     font-size: 1.0625rem;
     line-height: 1.45;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.005em;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
@@ -102,12 +104,12 @@
     display: none;
   }
 
+  /* Подпись: мелкий кегль той же гарнитуры, обычный регистр, без разрядки.
+     Приглушённость задаётся рядом (opacity / text-ink-3), а не цветом. */
   .t-label {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    line-height: 1.3;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    letter-spacing: 0;
   }
   .t-num {
     font-variant-numeric: tabular-nums;
@@ -116,7 +118,7 @@
 
   /* MapLibre: его стили вне слоя, поэтому наши переопределения - с !important (важное в слое сильнее). */
   .maplibregl-ctrl-attrib {
-    font-family: var(--font-mono) !important;
+    font-family: var(--font-sans) !important;
     font-size: 10px !important;
     background: rgb(232 231 226 / 0.85) !important;
   }
